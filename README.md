@@ -87,3 +87,24 @@ O script monitora o contador de **Retransmissões** do kernel (`tcpi_retrans`).
 *   Se ele detecta que o número de retransmissões aumentou em relação à última medição, ele entende que a rede está sofrendo.
 *   **Ação:** Ele força uma pequena pausa (`time.sleep(0.005)` ou 5ms) no loop de envio.
 *   **Efeito:** Isso reduz momentaneamente a taxa de envio de dados pela aplicação. Essa "respiração" dá tempo para a fila do roteador esvaziar e a rede se recuperar, evitando que o TCP entre em colapso total (timeout).
+
+## Simulação dos cenários de teste:
+
+### Cenário 1: Baseline (Sem adição de latência ou perda de pacotes)
+
+Remover qualquer alteração feita pelo tc no container do servidor.
+
+```tc qdisc del dev eth0 root```
+
+### Cenário 2: 100ms de Latência
+
+Adiciona 100ms de latência no container do servidor.
+
+```tc qdisc add dev eth0 root netem delay 100ms```
+
+### Cenário 3: Latência e perdas de pacotes
+
+Mantém os 100ms de latência e introduz 2% de perdas de pacotes no container do servidor.
+
+```tc qdisc add dev eth0 root netem delay 100ms loss 2%```
+
