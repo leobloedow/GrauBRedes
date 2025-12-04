@@ -2,10 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import sys
 
-if len(sys.argv) > 1:
-    filename = sys.argv[1]
-else:
-    filename = "log_v2.csv"
+filename = "log_v2.csv"
 
 try:
     df = pd.read_csv(filename)
